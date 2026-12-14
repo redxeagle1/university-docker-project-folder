@@ -3,18 +3,18 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: db-deployment
+  name: db
 spec:
   selector:
     matchLabels:
-      app: db-deployment
+      app: db
   template:
     metadata:
       labels:
-        app: db-deployment
+        app: db
     spec:
       containers:
-      - name: db-deployment
+      - name: db
         image: redxeagle/uni-db:v1
         resources:
           requests:
@@ -30,11 +30,11 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: db-deployment
+  name: db
 spec:
   type: ClusterIP
   selector:
-    app: db-deployment
+    app: db
   ports: # port map
   - port: 27017
     targetPort: 27017
